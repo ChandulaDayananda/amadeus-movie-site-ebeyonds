@@ -50,7 +50,6 @@ const year = new Date().getFullYear();
     width: 100%;
     margin: 0 auto;
 
-    // Space max between the two columns
     .footer-col {
       flex: 1 1 0;
       min-width: 140px;
@@ -108,26 +107,108 @@ const year = new Date().getFullYear();
   }
 }
 
-// Responsive stack on small screens
-@media (max-width: 900px) {
+
+@media (max-width: 900px) and (min-width: 769px) {
   .footer-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    .footer-col {
-      width: 100%;
-      justify-content: flex-start !important;
-      text-align: left !important;
-      margin-bottom: 3px;
+    &:first-child {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 48px;
+
+      .footer-col {
+        flex: 1 1 0;
+        min-width: 140px;
+
+        &.address-col {
+          text-align: left;
+        }
+
+        &.social-col {
+          justify-content: flex-end;
+        }
+      }
     }
+
     &.footer-bottom {
-      border-top: 1px solid #23242a;
-      padding-top: 11px;
-      margin-top: 16px;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+
+      .footer-col {
+        width: 100%;
+        text-align: center !important;
+
+        &.copyright-col {
+          text-align: center !important;
+        }
+
+        &.credit-col {
+          text-align: center !important;
+        }
+      }
     }
   }
 }
+
+
+@media (max-width: 768px) {
+  .footer-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+
+    .footer-col {
+      width: 100%;
+      text-align: center !important;
+      justify-content: center !important;
+      margin-bottom: 8px;
+
+      &.address-col {
+        text-align: center !important;
+
+        .title {
+          text-align: center;
+        }
+
+        div {
+          text-align: center;
+        }
+      }
+
+      &.social-col {
+        justify-content: center !important;
+        text-align: center !important;
+
+        .follow-label {
+          text-align: center;
+        }
+      }
+
+      &.copyright-col {
+        text-align: center !important;
+      }
+
+      &.credit-col {
+        text-align: center !important;
+      }
+    }
+
+    &.footer-bottom {
+      border-top: 1px solid #23242a;
+      padding-top: 15px;
+      margin-top: 20px;
+      gap: 12px;
+    }
+  }
+}
+
 @media (max-width: 600px) {
-  .footer { padding: 14px 3vw; font-size: .98rem; }
+  .footer {
+    padding: 20px 3vw;
+    font-size: .98rem;
+  }
 }
 </style>

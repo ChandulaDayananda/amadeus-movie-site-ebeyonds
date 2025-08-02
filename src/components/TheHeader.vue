@@ -32,7 +32,6 @@
       <span></span>
     </button>
 
-    <!-- Sidebar overlay -->
     <div v-if="sidebarOpen" class="sidebar-overlay" @click="closeSidebar"></div>
 
     <aside v-if="sidebarOpen && isMobile" class="sidebar mobile-sidebar">

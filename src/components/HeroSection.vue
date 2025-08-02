@@ -11,7 +11,6 @@
   </section>
 </template>
 
-
 <style scoped lang="scss">
 .hero {
   width: 100vw;
@@ -26,9 +25,16 @@
   }
 }
 
+@media (max-width: 1024px) and (min-width: 768px) {
+  .hero {
+    height: 60vh; /* Set tablet height to 60vh */
+    margin-left: calc(-50vw + 50%);
+  }
+}
+
 @media (max-width: 767px) {
   .hero {
-    height: 180px;
+    height: 70vh;
     margin-left: calc(-50vw + 50%);
   }
 }

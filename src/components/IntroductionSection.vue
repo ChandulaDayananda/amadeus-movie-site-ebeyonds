@@ -10,22 +10,22 @@
 </template>
 
 <style scoped lang="scss">
-@import "@/styles/variables"; // Ensure breakpoints etc. are available
+@import "@/styles/variables";
 
 .intro {
-  padding: 60px 0 38px 5vw;   // More padding to left for left alignment
-  text-align: left;           // LEFT aligned, not center
+  padding: 60px 0 38px 5vw;
+  text-align: left;
 
   h1 {
-    font-size: 2.8rem;        // Larger title
+    font-size: 2.8rem;
     letter-spacing: 2px;
     font-weight: 700;
     margin-bottom: 22px;
-    color: #fff;              // White, as in the screenshot
+    color: #fff;
   }
 
   p {
-    color: #bdbdbd;           // Lightened gray as in the image
+    color: #bdbdbd;
     font-size: 1.21rem;
     line-height: 1.6;
     max-width: 600px;
@@ -33,7 +33,7 @@
     font-weight: 400;
     text-align: left;
   }
-  background: #000; // Ensure the background matches the black in the screenshot
+  background: #000;
 }
 
 @media (max-width: 1024px) {

@@ -24,8 +24,8 @@ const summary = computed(() => {
 
 .movie-card {
   position: relative;
-  width: 355px;         // Larger width for prominent display
-  min-height: 444px;    // Larger height
+  width: 355px;
+  min-height: 550px;
   background: #232935;
   border-radius: 20px;
   box-shadow: 0 4px 30px rgba(17,24,39,0.27);
@@ -43,14 +43,15 @@ const summary = computed(() => {
 
   img {
     width: 100%;
-    min-height: 222px;
-    max-height: 295px;
+    min-height: 380px;
+    max-height: 450px;
     border-radius: 11px;
     object-fit: cover;
     margin-bottom: 16px;
     background: #181d1d;
     box-shadow: 0 2px 14px rgba(0,0,0,0.22);
   }
+
   h3 {
     font-size: 1.41rem;
     color: #fff;
@@ -59,6 +60,7 @@ const summary = computed(() => {
     line-height: 1.24;
     letter-spacing: 0.6px;
   }
+
   p {
     font-size: 1.08rem;
     color: #bdbdbd;
@@ -67,6 +69,7 @@ const summary = computed(() => {
     font-weight: 400;
     word-break: break-word;
   }
+
   .close {
     position: absolute;
     right: 15px;
@@ -86,6 +89,7 @@ const summary = computed(() => {
     justify-content: center;
     transition: background 0.24s, color 0.18s, box-shadow 0.22s;
     z-index: 5;
+
     &:hover {
       background: #0171eb;
       color: #fff;
@@ -98,8 +102,13 @@ const summary = computed(() => {
   .movie-card {
     width: 96vw;
     max-width: 370px;
-    min-height: 360px;
+    min-height: 550px;
     padding: 20px 12px 19px 12px;
+
+    img {
+      min-height: 380px;
+      max-height: 450px;
+    }
   }
 }
 </style>

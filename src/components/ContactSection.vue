@@ -7,29 +7,33 @@
         <div class="form-row">
           <div>
             <label for="firstName">First Name *</label>
-            <input id="firstName" v-model="form.firstName" :class="{ 'has-error': errors.firstName }" type="text" />
+            <input id="firstName" v-model="form.firstName" :class="{ 'has-error': errors.firstName }" type="text"/>
             <p v-if="errors.firstName" class="error-message">{{ errors.firstName }}</p>
           </div>
           <div>
             <label for="lastName">Last Name *</label>
-            <input id="lastName" v-model="form.lastName" :class="{ 'has-error': errors.lastName }" type="text" />
+            <input id="lastName" v-model="form.lastName" :class="{ 'has-error': errors.lastName }" type="text"/>
             <p v-if="errors.lastName" class="error-message">{{ errors.lastName }}</p>
           </div>
         </div>
         <label for="email">Email *</label>
-        <input id="email" v-model="form.email" :class="{ 'has-error': errors.email }" type="email" />
+        <input id="email" v-model="form.email" :class="{ 'has-error': errors.email }" type="email"/>
         <p v-if="errors.email" class="error-message">{{ errors.email }}</p>
 
         <label for="telephone">Telephone</label>
-        <input id="telephone" v-model="form.telephone" type="tel" />
+        <input id="telephone" v-model="form.telephone" type="tel"/>
 
         <label for="message">Message *</label>
         <textarea id="message" v-model="form.message" :class="{ 'has-error': errors.message }"></textarea>
         <p v-if="errors.message" class="error-message">{{ errors.message }}</p>
 
+        <div class="form-row" style="margin-top: 18px;">
+          <p class="note">* Required fields</p>
+        </div>
+
         <div class="form-row checkbox-row">
-          <input type="checkbox" id="agree" v-model="form.agree" />
-          <label for="agree" style="margin-left:6px;">I agree to the Terms & Conditions</label>
+          <input type="checkbox" id="agree" v-model="form.agree"/>
+          <label for="agree" class="agree-label">I agree to the Terms & Conditions</label>
         </div>
 
         <div class="button-row">
@@ -53,13 +57,13 @@
 </template>
 
 <script setup>
-import { reactive, ref, onMounted, nextTick } from 'vue';
+import {reactive, ref, onMounted, nextTick} from 'vue';
 
 const form = reactive({
   firstName: '', lastName: '', email: '', telephone: '', message: '', agree: false
 });
 const errors = reactive({});
-const mapHeight = ref(500); // default, will be calculated
+const mapHeight = ref(500);
 
 const contactForm = ref(null);
 
@@ -90,7 +94,6 @@ function syncMapHeight() {
 }
 
 onMounted(syncMapHeight);
-// Optional: update map height if window is resized.
 window.addEventListener('resize', syncMapHeight);
 </script>
 
@@ -109,11 +112,10 @@ window.addEventListener('resize', syncMapHeight);
     flex-direction: column;
     align-items: stretch;
     gap: 38px;
-    padding: 32px 5vw 44px 5vw;
   }
 }
 
-/* Remove background & border of the container at left */
+
 .contact-form-box {
   background: none !important;
   box-shadow: none !important;
@@ -127,17 +129,19 @@ window.addEventListener('resize', syncMapHeight);
   h2 {
     font-size: 2rem;
     font-weight: 700;
-    margin: 0 0 38px 0;      /* Much larger space below heading */
+    margin: 0 0 38px 0;
     letter-spacing: 1px;
     color: #fff;
   }
+
   p {
     color: #bdbdbd;
     font-size: 1.09rem;
     margin-top: 0;
-    margin-bottom: 34px;     /* Extra space below paragraph */
+    margin-bottom: 34px;
     font-weight: 400;
   }
+
   form {
     display: flex;
     flex-direction: column;
@@ -151,6 +155,7 @@ window.addEventListener('resize', syncMapHeight);
       margin-bottom: 3px;
       margin-top: 9px;
     }
+
     input, textarea {
       width: 100%;
       padding: 13px 13px;
@@ -161,36 +166,68 @@ window.addEventListener('resize', syncMapHeight);
       font-size: 1.08rem;
       transition: border-color 0.25s, background 0.23s;
       margin-bottom: 0;
-      &:focus { border-color: $accent-color; background: #232c3b; }
-      &.has-error { border-color: $error-color; }
+      box-sizing: border-box;
+
+      &:focus {
+        border-color: $accent-color;
+        background: #232c3b;
+      }
+
+      &.has-error {
+        border-color: $error-color;
+      }
     }
-    textarea { min-height: 75px; }
+
+    textarea {
+      min-height: 75px;
+    }
 
     .form-row {
       display: flex;
-      gap: 32px; /* More space between First and Last Name */
+      gap: 32px;
       align-items: flex-start;
       margin-bottom: 0;
+
       > div {
         flex: 1 1 0;
       }
     }
+
     .checkbox-row {
-      display: flex; align-items: center; margin-top: 14px;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      margin-top: 14px;
+      gap: 8px !important;
+      flex-wrap: nowrap !important;
+
       input[type="checkbox"] {
-        width: 18px; height: 18px;
+        width: 18px !important;
+        height: 18px !important;
         accent-color: $accent-color;
+        margin: 0 !important;
+        flex-shrink: 0 !important;
       }
-      label { margin-left: 8px; color: #bdbdbd; font-size: 1rem;}
+
+      .agree-label {
+        margin: 0 !important;
+        color: #bdbdbd;
+        font-size: 1rem;
+        line-height: 1.4;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
     }
+
     .button-row {
       display: flex;
-      justify-content: flex-end; /* align to right */
+      justify-content: flex-end;
       margin-top: 18px;
     }
+
     button {
-      background: #FFD600;  /* Yellow */
-      color: #232935;       /* Dark text for readability */
+      background: #FFD600;
+      color: #232935;
       border: none;
       border-radius: 7px;
       font-weight: 700;
@@ -203,8 +240,12 @@ window.addEventListener('resize', syncMapHeight);
       transition: background 0.23s;
       cursor: pointer;
       letter-spacing: 1.2px;
-      &:hover { background: #ffd600cc; }
+
+      &:hover {
+        background: #ffd600cc;
+      }
     }
+
     .error-message {
       color: $error-color;
       font-size: .97rem;
@@ -221,38 +262,113 @@ window.addEventListener('resize', syncMapHeight);
   flex: 2 1 360px;
   min-width: 320px;
   margin-top: 18vh;
+  width: 100%;
+  max-width: 100%;
 
   iframe {
-    border-radius: 18px;
-    width: 100%;
+    width: 100% !important;
     height: 100%;
     min-height: 50vh;
+    max-width: 100%;
     background: #222;
     border: none;
     display: block;
+    object-fit: cover;
   }
 }
 
 @media (max-width: 1024px) {
   .contact-form-box, .map-box {
     max-width: 100%;
-    min-width: 50%;
+    min-width: 100%;
     padding: 0;
     border-radius: 0;
   }
+
+  .map-box {
+    margin-top: 0;
+    width: 100%;
+
+    iframe {
+      min-height: 300px !important;
+    }
+  }
+
   .button-row {
     justify-content: flex-end;
   }
-  .map-box iframe {
-    min-height: 250px !important;
-  }
 }
+
 @media (max-width: 767px) {
-  .contact-map { align-items: stretch; }
+  .contact-map {
+    align-items: stretch;
+    padding: 32px 3vw 44px 3vw;
+  }
+
   .contact-form-box, .map-box {
     padding: 0;
     border-radius: 0;
+    width: 100%;
+    max-width: 100%;
   }
-  .form-row { flex-direction: column; gap: 12px !important;}
+
+  .map-box {
+    iframe {
+      min-height: 250px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 12px !important;
+
+    > div {
+      width: 100%;
+
+      input, textarea {
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+    }
+
+    &.checkbox-row {
+      flex-direction: row !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+      gap: 8px !important;
+      margin-top: 14px;
+      flex-wrap: nowrap !important;
+
+      input[type="checkbox"] {
+        width: 18px !important;
+        height: 18px !important;
+        margin: 0 !important;
+        flex-shrink: 0 !important;
+      }
+
+      .agree-label {
+        margin: 0 !important;
+        color: #bdbdbd;
+        font-size: 1rem;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+    }
+  }
+
+  form {
+    input, textarea {
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .button-row {
+      justify-content: center !important;
+      margin-top: 18px;
+    }
+  }
 }
+
 </style>

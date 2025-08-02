@@ -15,7 +15,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
-// Import your local images here (adjust names/locations as needed)
 import batman from '@/assets/Batman.jpg'
 import header from '@/assets/Header.jpg'
 import spiderman from '@/assets/Spiderman.jpg'
@@ -29,7 +28,7 @@ const nextSlide = () => {
 }
 
 onMounted(() => {
-  timer = setInterval(nextSlide, 4000) // Change slide every 4s
+  timer = setInterval(nextSlide, 4000)
 })
 onBeforeUnmount(() => {
   clearInterval(timer)

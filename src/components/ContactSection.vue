@@ -1,0 +1,258 @@
+<template>
+  <section class="contact-map">
+    <div class="contact-form-box">
+      <h2>How to reach us</h2>
+      <p>Lorem ipsum dolor sit amet, consetetur.</p>
+      <form ref="contactForm" @submit.prevent="handleSubmit" novalidate>
+        <div class="form-row">
+          <div>
+            <label for="firstName">First Name *</label>
+            <input id="firstName" v-model="form.firstName" :class="{ 'has-error': errors.firstName }" type="text" />
+            <p v-if="errors.firstName" class="error-message">{{ errors.firstName }}</p>
+          </div>
+          <div>
+            <label for="lastName">Last Name *</label>
+            <input id="lastName" v-model="form.lastName" :class="{ 'has-error': errors.lastName }" type="text" />
+            <p v-if="errors.lastName" class="error-message">{{ errors.lastName }}</p>
+          </div>
+        </div>
+        <label for="email">Email *</label>
+        <input id="email" v-model="form.email" :class="{ 'has-error': errors.email }" type="email" />
+        <p v-if="errors.email" class="error-message">{{ errors.email }}</p>
+
+        <label for="telephone">Telephone</label>
+        <input id="telephone" v-model="form.telephone" type="tel" />
+
+        <label for="message">Message *</label>
+        <textarea id="message" v-model="form.message" :class="{ 'has-error': errors.message }"></textarea>
+        <p v-if="errors.message" class="error-message">{{ errors.message }}</p>
+
+        <div class="form-row checkbox-row">
+          <input type="checkbox" id="agree" v-model="form.agree" />
+          <label for="agree" style="margin-left:6px;">I agree to the Terms & Conditions</label>
+        </div>
+
+        <div class="button-row">
+          <button type="submit">SUBMIT</button>
+        </div>
+      </form>
+    </div>
+    <div class="map-box">
+      <iframe
+          title="Amadeus IT Group HQ"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3036.009425349174!2d-3.63345368460295!3d40.45214847936103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422f3659918739%3A0x6294334a50b865b3!2sAmadeus%20IT%20Group!5e0!3m2!1sen!2slk!4v1693636363636!5m2!1sen!2slk"
+          width="100%"
+          :height="mapHeight"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </section>
+</template>
+
+<script setup>
+import { reactive, ref, onMounted, nextTick } from 'vue';
+
+const form = reactive({
+  firstName: '', lastName: '', email: '', telephone: '', message: '', agree: false
+});
+const errors = reactive({});
+const mapHeight = ref(500); // default, will be calculated
+
+const contactForm = ref(null);
+
+function handleSubmit() {
+  errors.firstName = form.firstName ? '' : 'First name is required.';
+  errors.lastName = form.lastName ? '' : 'Last name is required.';
+  errors.email = /^[\w.-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(form.email) ? '' : 'Valid email required.';
+  errors.message = form.message ? '' : 'Message is required.';
+
+  if (!form.firstName || !form.lastName || !form.email || !form.message) return;
+  alert(
+      `Form submitted:
+First Name: ${form.firstName}
+Last Name: ${form.lastName}
+Email: ${form.email}
+Telephone: ${form.telephone}
+Message: ${form.message}
+Agreed: ${form.agree ? 'Yes' : 'No'}`
+  );
+}
+
+function syncMapHeight() {
+  nextTick(() => {
+    if (contactForm.value) {
+      mapHeight.value = contactForm.value.offsetHeight;
+    }
+  });
+}
+
+onMounted(syncMapHeight);
+// Optional: update map height if window is resized.
+window.addEventListener('resize', syncMapHeight);
+</script>
+
+<style scoped lang="scss">
+@import '@/styles/variables';
+
+.contact-map {
+  background: #181d23;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 60px 4vw 72px 4vw;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 38px;
+    padding: 32px 5vw 44px 5vw;
+  }
+}
+
+/* Remove background & border of the container at left */
+.contact-form-box {
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 34px 0 0 0;
+  flex: 1 1 350px;
+  max-width: 50%;
+  min-width: 50%;
+  color: #fff;
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 38px 0;      /* Much larger space below heading */
+    letter-spacing: 1px;
+    color: #fff;
+  }
+  p {
+    color: #bdbdbd;
+    font-size: 1.09rem;
+    margin-top: 0;
+    margin-bottom: 34px;     /* Extra space below paragraph */
+    font-weight: 400;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 0;
+
+    label {
+      color: #babec9;
+      font-size: 1.03rem;
+      font-weight: 500;
+      margin-bottom: 3px;
+      margin-top: 9px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 13px 13px;
+      background: #232935;
+      color: #fff;
+      border: 1.3px solid #21242a;
+      border-radius: 7px;
+      font-size: 1.08rem;
+      transition: border-color 0.25s, background 0.23s;
+      margin-bottom: 0;
+      &:focus { border-color: $accent-color; background: #232c3b; }
+      &.has-error { border-color: $error-color; }
+    }
+    textarea { min-height: 75px; }
+
+    .form-row {
+      display: flex;
+      gap: 32px; /* More space between First and Last Name */
+      align-items: flex-start;
+      margin-bottom: 0;
+      > div {
+        flex: 1 1 0;
+      }
+    }
+    .checkbox-row {
+      display: flex; align-items: center; margin-top: 14px;
+      input[type="checkbox"] {
+        width: 18px; height: 18px;
+        accent-color: $accent-color;
+      }
+      label { margin-left: 8px; color: #bdbdbd; font-size: 1rem;}
+    }
+    .button-row {
+      display: flex;
+      justify-content: flex-end; /* align to right */
+      margin-top: 18px;
+    }
+    button {
+      background: #FFD600;  /* Yellow */
+      color: #232935;       /* Dark text for readability */
+      border: none;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 1.03rem;
+      padding: 11px 30px;
+      min-width: 120px;
+      max-width: 160px;
+      width: auto;
+      box-shadow: 0 1px 8px 0 #ffd60053;
+      transition: background 0.23s;
+      cursor: pointer;
+      letter-spacing: 1.2px;
+      &:hover { background: #ffd600cc; }
+    }
+    .error-message {
+      color: $error-color;
+      font-size: .97rem;
+      margin-top: 2px;
+      margin-bottom: 0;
+    }
+  }
+}
+
+.map-box {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  flex: 2 1 360px;
+  min-width: 320px;
+  margin-top: 18vh;
+
+  iframe {
+    border-radius: 18px;
+    width: 100%;
+    height: 100%;
+    min-height: 50vh;
+    background: #222;
+    border: none;
+    display: block;
+  }
+}
+
+@media (max-width: 1024px) {
+  .contact-form-box, .map-box {
+    max-width: 100%;
+    min-width: 50%;
+    padding: 0;
+    border-radius: 0;
+  }
+  .button-row {
+    justify-content: flex-end;
+  }
+  .map-box iframe {
+    min-height: 250px !important;
+  }
+}
+@media (max-width: 767px) {
+  .contact-map { align-items: stretch; }
+  .contact-form-box, .map-box {
+    padding: 0;
+    border-radius: 0;
+  }
+  .form-row { flex-direction: column; gap: 12px !important;}
+}
+</style>
